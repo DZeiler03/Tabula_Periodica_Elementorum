@@ -16,7 +16,8 @@ Läuft komplett offline, nichts wird gesendet.
 ## Features
 - Suche nach Name / Symbol / Ordnungszahl
 - Filter nach Gruppen
-- Dark Mode (gespeichert)
+- 16-Bit Pixel Art Bilder für wichtige Elemente im Detail-Fenster
+- Hell/Dunkel-Toggle mit Sonne ☀️ / Mond 🌙
 
 Erstellt mit Grok.  
 Für Dominik Zeiler (DZeiler03).
