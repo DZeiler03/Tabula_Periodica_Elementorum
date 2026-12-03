@@ -1,4 +1,4 @@
-# Periodensystem – Interaktiv & Cartoon 🧪
+# Periodensystem – Interaktiv & Cartoon style 🧪
 
 Privates (jetzt public) Lern-Tool für das Periodensystem mit:
 - Klassischem Grid aller 118 Elemente
@@ -19,5 +19,5 @@ Läuft komplett offline, nichts wird gesendet.
 - 16-Bit Pixel Art Bilder für wichtige Elemente im Detail-Fenster
 - Hell/Dunkel-Toggle mit Sonne ☀️ / Mond 🌙
 
-Erstellt mit Grok.  
-Für Dominik Zeiler (DZeiler03).
+cocreated by Grok.  
+Supervised by Dominik Zeiler.
