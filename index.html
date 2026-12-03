@@ -453,11 +453,20 @@
       radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--hue, #7ecbff) 32%, transparent), transparent 60%),
       linear-gradient(180deg, color-mix(in srgb, var(--ink) 4%, var(--card)), var(--card));
   }
+  .scene {
+    position: relative;
+    background: #0a0e14;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 320px;
+  }
   .scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    border-radius: 16px;
-    background: #111;
+    background: #0a0e14;
   }
   figcaption { padding: 2px 14px 12px; color: var(--muted); font-size: 14px; }
 
@@ -528,7 +537,7 @@
         <button type="button" class="close" data-close aria-label="Schließen">×</button>
       </div>
       <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:20px;margin-top:8px">
-        <figure class="scene" id="ov-scene" style="margin:0;height:320px">
+        <figure class="scene" id="ov-scene" style="margin:0">
           <img id="ov-image" alt="" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:none;border-radius:12px">
           <div id="ov-scene-svg" style="height:100%"></div>
           <figcaption id="ov-cap"></figcaption>
@@ -744,7 +753,7 @@
       return fn(el, el.hue || "#f4f7fb");
     }
 
-    const PIXEL_ART = new Set(["h","he","li","c","n","o","na","al","si","s","cl","fe","cu","ag","au","hg","pb","u"]);
+    const PIXEL_ART = new Set(["h","he","li","c","n","o","na","mg","al","si","p","s","cl","k","ca","ti","v","cr","mn","fe","co","ni","cu","zn","ge","as","se","br","kr","ag","sn","i","pt","au","hg","pb","bi","th","u","pu","ne","ar","f","ba","sr","mo","pd","w","rn","sc"]);
 
     const THEME_KEY = "periodensystem-theme";
     const qInput = document.getElementById("q");
