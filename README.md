@@ -7,7 +7,7 @@ Privates (jetzt public) Lern-Tool für das Periodensystem mit:
 - Spektakulärer Zoom-Animation beim Klick
 - Detail-Overlay mit großer Szene, Fakten, Suche & Filtern
 - Dark Mode
-- **Quiz-Modus** (Score wird lokal gespeichert)
+- Detail-Overlay mit großer Szene, Fakten, Suche & Filtern
 
 ## Starten
 Einfach `index.html` im Browser öffnen (Doppelklick oder Drag & Drop).  
@@ -17,7 +17,6 @@ Läuft komplett offline, nichts wird gesendet.
 - Suche nach Name / Symbol / Ordnungszahl
 - Filter nach Gruppen
 - Dark Mode (gespeichert)
-- Quiz: 10 Fragen, letzter Score + Bestwert in localStorage
 
 Erstellt mit Grok.  
 Für Dominik Zeiler (DZeiler03).

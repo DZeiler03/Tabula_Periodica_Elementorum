@@ -490,7 +490,6 @@
         </label>
         <p id="status" aria-live="polite">118 Elemente</p>
         <button type="button" class="theme" id="theme">Dunkel</button>
-        <button type="button" class="theme" id="quiz-btn" style="background:var(--fill);color:#fff">Quiz 🧪</button>
       </div>
     </header>
     <div class="filters" id="filters"></div>
@@ -1191,84 +1190,6 @@
         if (tile) requestAnimationFrame(() => openElement(el, tile));
       }
     }
-
-    // Quiz-Modus
-    const QUIZ_KEY = "periodensystem-quiz";
-    let quizScore = 0;
-    let quizTotal = 0;
-    let quizActive = false;
-    let quizCurrent = null;
-    let quizOptions = [];
-
-    function loadQuizStats() {
-      try {
-        const raw = localStorage.getItem(QUIZ_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return { last: 0, best: 0, played: 0 };
-    }
-
-    function saveQuizStats(score, total) {
-      const stats = loadQuizStats();
-      const pct = total ? Math.round((score / total) * 100) : 0;
-      stats.last = pct;
-      stats.best = Math.max(stats.best, pct);
-      stats.played = (stats.played || 0) + 1;
-      try { localStorage.setItem(QUIZ_KEY, JSON.stringify(stats)); } catch (e) {}
-      return stats;
-    }
-
-    function showQuizResult(stats) {
-      const msgs = [
-        "🚀 Legendär! Du bist ein Perioden-Meister!",
-        "🔥 Stark! Fast alle Elemente im Kopf!",
-        "💪 Gut gemacht – noch ein bisschen üben!",
-        "🌱 Solide Basis, weiter so!",
-        "😅 Nächstes Mal wird's besser!"
-      ];
-      const idx = stats.last >= 90 ? 0 : stats.last >= 75 ? 1 : stats.last >= 50 ? 2 : stats.last >= 25 ? 3 : 4;
-      alert(`Quiz beendet!\n\nLetzter Score: ${stats.last}%\nBestwert: ${stats.best}%\nSpiele: ${stats.played}\n\n${msgs[idx]}`);
-    }
-
-    function startQuiz() {
-      if (quizActive) return;
-      quizActive = true;
-      quizScore = 0;
-      quizTotal = 0;
-      document.getElementById("quiz-btn").textContent = "Quiz läuft…";
-      nextQuizQuestion();
-    }
-
-    function nextQuizQuestion() {
-      if (quizTotal >= 10) {
-        const stats = saveQuizStats(quizScore, quizTotal);
-        showQuizResult(stats);
-        quizActive = false;
-        document.getElementById("quiz-btn").textContent = "Quiz 🧪";
-        return;
-      }
-      const pool = ELEMENTS.filter(e => e.z <= 50); // einfachere Elemente zuerst
-      quizCurrent = pool[Math.floor(Math.random() * pool.length)];
-      const wrong = [];
-      while (wrong.length < 3) {
-        const cand = pool[Math.floor(Math.random() * pool.length)];
-        if (cand.z !== quizCurrent.z && !wrong.includes(cand.name)) wrong.push(cand.name);
-      }
-      quizOptions = [quizCurrent.name, ...wrong].sort(() => Math.random() - 0.5);
-      const q = prompt(`Welches Element ist das?\n(Icon: ${quizCurrent.sym} – Cartoon-Symbol)\n\n${quizOptions.map((n, i) => `${i + 1}. ${n}`).join("\n")}\n\nTippe die Zahl (1-4) oder den Namen:`);
-      quizTotal++;
-      const ans = (q || "").trim().toLowerCase();
-      const correct = quizCurrent.name.toLowerCase();
-      if (ans === String(quizOptions.indexOf(quizCurrent.name) + 1) || ans === correct || ans === quizCurrent.sym.toLowerCase()) {
-        quizScore++;
-        alert("✅ Richtig! " + quizCurrent.name);
-      } else {
-        alert("❌ Falsch. Es war " + quizCurrent.name);
-      }
-      setTimeout(nextQuizQuestion, 300);
-    }
-
-    document.getElementById("quiz-btn").addEventListener("click", startQuiz);
 
     boot();
   </script>
