@@ -2,7 +2,7 @@
 
 Privates (jetzt public) Lern-Tool für das Periodensystem mit:
 - Klassischem Grid aller 118 Elemente
-- Vibrant Farben nach Gruppen
+- Vibrant Colors nach Gruppen
 - Cartoon-Icons (Batterie für Lithium, Sauerstofftank für O, Atomkraftwerk für Uran …)
 - Spektakulärer Zoom-Animation beim Klick
 - Detail-Overlay mit großer Szene, Fakten, Suche & Filtern
