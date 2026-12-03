@@ -753,7 +753,13 @@
       return fn(el, el.hue || "#f4f7fb");
     }
 
-    const PIXEL_ART = new Set(["h","he","li","c","n","o","na","mg","al","si","p","s","cl","k","ca","ti","v","cr","mn","fe","co","ni","cu","zn","ge","as","se","br","kr","ag","sn","i","pt","au","hg","pb","bi","th","u","pu","ne","ar","f","ba","sr","mo","pd","w","rn","sc"]);
+    const PIXEL_ART = new Set([
+      "h","he","li","be","b","c","n","o","f","ne",
+      "na","mg","al","si","p","s","cl","ar","k","ca",
+      "ti","cr","mn","fe","co","ni","cu","zn","as","se",
+      "br","kr","sr","mo","ag","cd","sn","i","xe","cs",
+      "ba","w","pt","au","hg","pb","rn","u"
+    ]);
 
     const THEME_KEY = "periodensystem-theme";
     const qInput = document.getElementById("q");
