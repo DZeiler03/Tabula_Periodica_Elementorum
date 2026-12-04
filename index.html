@@ -163,6 +163,20 @@
   .theme .moon { display: none; }
   html[data-theme="dark"] .theme .sun { display: none; }
   html[data-theme="dark"] .theme .moon { display: block; }
+  .lang {
+    font: inherit;
+    font-size: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--card);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lang.active { outline: 2px solid var(--fill); }
   .theme:focus-visible, .chip:focus-visible, .close:focus-visible, .marker:focus-visible {
     outline: 3px solid color-mix(in srgb, var(--noble) 70%, white);
     outline-offset: 2px;
@@ -497,8 +511,8 @@
           <circle cx="32" cy="32" r="8" fill="#f5c400" stroke="#1b2430" stroke-width="2.2"/>
         </svg>
         <div>
-          <h1>Tabula Periodica</h1>
-          <p class="lede">Tippe ein Element an und tritt näher. · Click an element to explore.</p>
+          <h1>Periodensystem</h1>
+          <p class="lede">Tippe ein Element an und tritt näher.</p>
         </div>
       </div>
       <div class="tools">
@@ -512,6 +526,8 @@
           <svg class="theme-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="theme-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
+        <button type="button" class="lang" id="lang-de" title="Deutsch" aria-label="Deutsche Namen">🇦🇹</button>
+        <button type="button" class="lang" id="lang-en" title="English" aria-label="English names">🏴󠁧󠁢󠁷󠁬󠁳󠁿</button>
       </div>
     </header>
     <div class="filters" id="filters"></div>
@@ -758,10 +774,13 @@
       "na","mg","al","si","p","s","cl","ar","k","ca",
       "ti","cr","mn","fe","co","ni","cu","zn","as","se",
       "br","kr","sr","mo","ag","cd","sn","i","xe","cs",
-      "ba","w","pt","au","hg","pb","rn","u"
+      "ba","w","pt","au","hg","pb","rn","u","bi","ta",
+      "pu","am","th"
     ]);
 
     const THEME_KEY = "periodensystem-theme";
+    const LANG_KEY = "periodensystem-lang";
+    let currentLang = localStorage.getItem(LANG_KEY) || "de";
     const qInput = document.getElementById("q");
     const statusEl = document.getElementById("status");
     const table = document.getElementById("table");
@@ -882,7 +901,7 @@
       sym.textContent = el.sym;
       const name = document.createElement("span");
       name.className = "name";
-      name.textContent = el.name;
+      name.textContent = currentLang === "en" ? el.en : el.name;
       btn.append(z, ico, sym, name);
       tileByZ.set(el.z, btn);
       return btn;
@@ -973,7 +992,7 @@
       const sym = document.createElement("span");
       sym.className = "ov-sym";
       sym.textContent = el.sym;
-      title.append(sym, " " + el.name);
+      title.append(sym, " " + (currentLang === "en" ? el.en : el.name));
       const sub = document.getElementById("ov-sub");
       sub.replaceChildren(document.createTextNode(cat.name));
       if (el.flag) {
@@ -1205,6 +1224,24 @@
         try { localStorage.setItem(THEME_KEY, next); } catch (err) {}
         applyTheme(next);
       });
+      function setLang(lang) {
+        currentLang = lang;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        document.getElementById("lang-de").classList.toggle("active", lang === "de");
+        document.getElementById("lang-en").classList.toggle("active", lang === "en");
+        // Update all tile names
+        for (const el of ELEMENTS) {
+          const tile = tileByZ.get(el.z);
+          if (tile) {
+            const nameEl = tile.querySelector(".name");
+            if (nameEl) nameEl.textContent = lang === "en" ? el.en : el.name;
+          }
+        }
+        if (current) fillOverlay(current);
+      }
+      document.getElementById("lang-de").addEventListener("click", () => setLang("de"));
+      document.getElementById("lang-en").addEventListener("click", () => setLang("en"));
+      setLang(currentLang);
       table.addEventListener("click", (ev) => {
         const tile = ev.target.closest(".tile");
         if (!tile || tile.classList.contains("is-dim")) return;
